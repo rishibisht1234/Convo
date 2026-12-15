@@ -17,14 +17,20 @@ class ChatCreate(BaseModel):
     participant_ids: list[UUID] = Field(
         min_length=1
     )
-
     is_group: bool = False
+
+
+class ParticipantUserResponse(BaseModel):
+    id: UUID
+    username: str
+    model_config = ConfigDict(from_attributes= True)
 
 
 class ParticipantResponse(BaseModel):
     user_id: UUID
     role: ParticipantRole
     joined_at: datetime
+    user: ParticipantUserResponse
 
     model_config = ConfigDict(from_attributes=True)
 

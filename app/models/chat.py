@@ -38,3 +38,9 @@ class Chat(Base):
         back_populates="chat",
         cascade="all, delete-orphan"
     )
+
+    messages = relationship(
+        'Message',
+        back_populates='chat',
+        cascade='all, delete-orphan'
+    )

@@ -111,7 +111,7 @@ async def create_chat(
         await db.commit()
 
         result = await db.execute(
-            select(Chat).options(selectinload(Chat.participants))
+            select(Chat).options(selectinload(Chat.participants).selectinload(ChatParticipant.user))
             .where(Chat.id == new_chat.id)
         )
 
@@ -131,7 +131,7 @@ async def get_user_chats(
 ):
     statement = select(Chat).where(
         Chat.participants.any(ChatParticipant.user_id == current_user.id)
-    ).options(selectinload(Chat.participants)).order_by(Chat.created_at.desc())
+    ).options(selectinload(Chat.participants).selectinload(ChatParticipant.user)).order_by(Chat.created_at.desc())
     result = await db.execute(statement)
 
     chats = result.scalars().all()
@@ -148,7 +148,7 @@ async def get_chat_by_id(
 ):
     statement = select(Chat).where(
         Chat.id == chat_id
-    ).options(selectinload(Chat.participants))
+    ).options(selectinload(Chat.participants).selectinload(ChatParticipant.user))
     result = await db.execute(statement)
     chat = result.scalar_one_or_none()
 
@@ -181,7 +181,7 @@ async def add_participants(
 ):
     result = await db.execute(select(Chat).where(
         Chat.id == chat_id
-    ).options(selectinload(Chat.participants)))
+    ).options(selectinload(Chat.participants).selectinload(ChatParticipant.user)))
 
     chat = result.scalar_one_or_none()
 
@@ -240,7 +240,7 @@ async def add_participants(
         await db.commit()
         result = await db.execute(select(Chat).where(
             Chat.id == chat_id
-        ).options(selectinload(Chat.participants)))
+        ).options(selectinload(Chat.participants).selectinload(ChatParticipant.user)))
         chat = result.scalar_one_or_none()
 
     except Exception:

@@ -4,7 +4,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import text
 
 from app.database.connection import get_db
-from app.routers import auth, users, chats
+from app.routers import auth, users, chats, messages
 
 app = FastAPI(
     title="Convo API",
@@ -14,6 +14,7 @@ app = FastAPI(
 app.include_router(auth.router)
 app.include_router(users.router)
 app.include_router(chats.router)
+app.include_router(messages.router)
 
 @app.get("/")
 async def root():

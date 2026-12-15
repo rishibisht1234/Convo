@@ -54,3 +54,8 @@ class User(Base):
         back_populates = 'user',
         cascade = 'all, delete-orphan'
     )
+
+    sent_messages = relationship(
+        'Message', 
+        back_populates='sender'
+    )
