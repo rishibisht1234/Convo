@@ -37,3 +37,10 @@ class ChatResponse(BaseModel):
     participants: list[ParticipantResponse]
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class ParticipantAdd(BaseModel):
+    user_id: UUID
+
+class AdminTransfer(BaseModel):
+    user_id : UUID
