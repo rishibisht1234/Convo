@@ -433,3 +433,5 @@ async def transfer_admin(
         raise
 
     return {"detail": "Admin privileges transferred successfully"}
+
+    

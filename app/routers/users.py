@@ -90,20 +90,20 @@ async def update_me(
                 detail='Email already registered'
             )
 
-        for field, value in updates.items():
-            setattr(current_user,field,value)
+    for field, value in updates.items():
+        setattr(current_user,field,value)
 
-        try:
-            await db.commit()
-            await db.refresh(current_user)
+    try:
+        await db.commit()
+        await db.refresh(current_user)
 
-        except IntegrityError:
-            await db.rollback()
-            raise HTTPException(
-                status_code=409,
-                detail='Username or email already exists'
-            )
-        return current_user
+    except IntegrityError:
+        await db.rollback()
+        raise HTTPException(
+            status_code=409,
+            detail='Username or email already exists'
+        )
+    return current_user
 
     
     
