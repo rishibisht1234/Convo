@@ -8,7 +8,7 @@ The project uses an asynchronous architecture with Redis Pub/Sub to distribute W
 
 ---
 
-**Documentation:** [REST API](http//:convo-1ro6.onrender.com/docs) |
+**Documentation:** [REST API](http://convo-1ro6.onrender.com/docs) |
 [WebSocket API](./WEBSOCKET.md)
 
 ## Features
