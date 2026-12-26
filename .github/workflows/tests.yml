@@ -1,0 +1,49 @@
+
+name: Convo API - CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Run API Tests
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: convo_test
+          POSTGRES_PASSWORD: test_password
+          POSTGRES_DB: convo_test
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U convo_test -d convo_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      TEST_DATABASE_URL: postgresql+psycopg://convo_test:test_password@localhost:5433/convo_test
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: uv sync --frozen --no-install-project
+
+      - name: Run tests
+        run: uv run --no-sync pytest -v
